@@ -137,6 +137,14 @@ a {
   font-size: 1.6rem;
 }
 
+/* 見出し横の登録件数 */
+.count {
+  margin-left: 4px;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
 .header-user {
   display: flex;
   align-items: center;

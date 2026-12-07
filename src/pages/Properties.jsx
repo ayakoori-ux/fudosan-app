@@ -86,7 +86,13 @@ export default function Properties() {
   return (
     <div className="page">
       <header className="header">
-        <h1>物件一覧</h1>
+        <h1>
+          物件一覧
+          {/* 読み込みが終わったら登録件数を表示する */}
+          {!loading && (
+            <span className="count">（{properties.length}件）</span>
+          )}
+        </h1>
         <div className="header-user">
           <span className="user-email">{user?.email}</span>
           <button
