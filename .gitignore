@@ -1,0 +1,13 @@
+# 依存パッケージ・ビルド成果物
+node_modules/
+dist/
+
+# 環境変数（Supabase の URL・キー）はコミットしない
+.env
+.env.local
+.env.*.local
+
+# ログ・エディタ
+*.log
+.DS_Store
+.vscode/

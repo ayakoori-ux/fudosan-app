@@ -1,0 +1,201 @@
+/* 全体の配色（ライト/ダーク） */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9dee4;
+  --primary: #2563eb;
+  --primary-text: #ffffff;
+  --error: #c62828;
+  --success: #1b7f3b;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161c;
+    --surface: #1c222b;
+    --text: #e4e7eb;
+    --muted: #9aa5b1;
+    --border: #323b47;
+    --primary: #4f86f7;
+    --error: #ef6b6b;
+    --success: #4cc27a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.status {
+  text-align: center;
+  margin-top: 80px;
+  color: var(--muted);
+}
+
+/* ログイン・会員登録画面 */
+.auth {
+  max-width: 380px;
+  margin: 80px auto;
+  padding: 32px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.auth h1 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-form input {
+  font: inherit;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.auth-form button {
+  margin-top: 8px;
+}
+
+.auth-link {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+a {
+  color: var(--primary);
+}
+
+.error {
+  color: var(--error);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.success {
+  color: var(--success);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* 物件一覧画面 */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.logout {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.card-name {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.card-details {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.card-details div {
+  display: flex;
+  gap: 12px;
+}
+
+.card-details dt {
+  width: 4em;
+  color: var(--muted);
+}
+
+.card-details dd {
+  margin: 0;
+}
+
+.card-rent {
+  font-weight: bold;
+  font-size: 1.05rem;
+}
