@@ -18,6 +18,13 @@ Supabase 認証付きの不動産管理 Web アプリです（React + Vite）。
 3. Supabase ダッシュボードの SQL Editor で `supabase/schema.sql` の内容を実行する（テーブルと RLS ポリシーを作成。何度実行しても安全）
 4. `npm run dev` → http://localhost:5173 を開く
 
+## Vercel で公開する
+
+- `vercel.json` で、どの URL にアクセスされても `index.html` を返すようにしている（`/properties` などを直接開いたり再読み込みしたりしても 404 にならないため）。`dist/assets/` などの実在するファイルはそのまま配信される。
+- 環境変数は `vercel.json` には書かず、Vercel ダッシュボードの Settings → Environment Variables で `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_KEY` を設定する。
+  Vite はビルド時に値を埋め込むため、設定・変更したあとは再デプロイが必要。
+- Supabase の Authentication → URL Configuration で、Site URL（または Redirect URLs）に Vercel の URL を追加する（確認メールのリンク先になる）。
+
 ## 補足
 
 - Supabase は既定で「メールアドレスの確認」が有効です。会員登録後に届くメールのリンクを開いてからログインしてください。
